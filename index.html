@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BasePaint Hackathon — Aug 15 → Sep 6, 2026</title>
-<meta name="description" content="Celebrate 3 years of BasePaint. Build apps, clients, forks, and art on top of BasePaint. Aug 15 – Sep 6, 2026. Prizes paid in paint." />
+<title>BasePaint Hackathon — Aug 1 → 8, 2026</title>
+<meta name="description" content="One week to build on BasePaint, ending on its 3rd birthday. Apps, clients, forks, and art. Aug 1–8, 2026. Prizes paid in paint." />
 <meta property="og:title" content="BasePaint Hackathon" />
-<meta property="og:description" content="3 years of the Internet's Daily Canvas. Now build on it. Aug 15 – Sep 6 · prizes paid in paint." />
+<meta property="og:description" content="3 years of the Internet's Daily Canvas. One week to build on it. Aug 1–8 · prizes paid in paint." />
 <meta property="og:image" content="https://basepaint.xyz/api/og" />
 <meta name="agents.md" content="https://basepaint.xyz/ai.txt" />
 <link rel="icon" href="https://basepaint.xyz/favicon.png" />
@@ -211,8 +211,8 @@
 <div class="ticker" aria-hidden="true">
   <div class="track" id="tickerTrack">
     <span>HACK.BASEPAINT.XYZ <span class="up">▲</span></span><span class="sym">◆</span>
-    <span>KICKOFF AUG 15</span><span class="sym">◆</span>
-    <span>DEADLINE SEP 6 23:59 UTC</span><span class="sym">◆</span>
+    <span>KICKOFF AUG 1</span><span class="sym">◆</span>
+    <span>DEADLINE AUG 8 23:59 UTC</span><span class="sym">◆</span>
     <span>GRAND PRIZE <span class="up">▲ 365D</span> OF PAINT</span><span class="sym">◆</span>
     <span id="tickDay">CANVAS #···· PAINTING LIVE <span class="up">●</span></span><span class="sym">◆</span>
     <span>OPEN SOURCE REQ</span><span class="sym">◆</span>
@@ -227,9 +227,9 @@
   <section class="hero">
     <div class="presents">BASEPAINT PRESENTS</div>
     <h1>Hackathon</h1>
-    <div class="dates">Aug 15 → Sep 6</div>
+    <div class="dates">Aug 1 → 8</div>
     <p class="tag">Three years of the Internet's Daily Canvas — 1,000+ paintings by 4,000+ artists,
-    all onchain, all CC0. For year three we're celebrating the only way that makes sense: build on it.</p>
+    all onchain, all CC0. One week to build on it, ending on BasePaint's third birthday.</p>
 
     <div class="countdown">
       <div class="label" id="cdLabel">Kickoff in</div>
@@ -241,7 +241,7 @@
       </div>
     </div>
 
-    <div class="deadline-line">Submissions close <b>Sep 6, 23:59 UTC</b></div>
+    <div class="deadline-line">Submissions close <b>Aug 8, 23:59 UTC</b> — BasePaint's 3rd birthday</div>
 
     <div class="btnrow">
       <a class="btn primary" href="#enter">How to enter</a>
@@ -273,10 +273,10 @@
       <div class="panel step">
         <div class="n">3</div>
         <h3>Beat the clock</h3>
-        <p><b>Post before Sep 6, 23:59 UTC.</b> The quote-tweets are the public gallery — everyone sees everything as it lands.</p>
+        <p><b>Post before Aug 8, 23:59 UTC.</b> The quote-tweets are the public gallery — everyone sees everything as it lands.</p>
       </div>
     </div>
-    <p style="margin-top:14px; font-size:12.5px;" class="placeholder">Kickoff post goes live Aug 15 — link will appear right here.</p>
+    <p style="margin-top:14px; font-size:12.5px;" class="placeholder">Kickoff post goes live Aug 1 — link will appear right here.</p>
   </section>
 
   <!-- ── Categories ───────────────────────────────────────── -->
@@ -359,10 +359,10 @@
     <h2>Schedule</h2>
     <div class="panel">
       <table class="schedule">
-        <tr><td>Aug 15</td><td><b>Kickoff</b> — post drops, entries open</td></tr>
-        <tr><td>Sep 6</td><td><b>Submissions close</b>, 23:59 UTC</td></tr>
-        <tr><td>Sep 7–13</td><td>Judging</td></tr>
-        <tr><td>~Sep 15</td><td><b>Winners announced</b></td></tr>
+        <tr><td>Aug 1</td><td><b>Kickoff</b> — post drops, entries open</td></tr>
+        <tr><td>Aug 8</td><td><b>Submissions close</b>, 23:59 UTC — BasePaint turns three</td></tr>
+        <tr><td>Aug 9–11</td><td>Judging</td></tr>
+        <tr><td>~Aug 12</td><td><b>Winners announced</b></td></tr>
       </table>
     </div>
   </section>
@@ -401,7 +401,7 @@
 
   <!-- ── Bottom CTA (repeat for scrollers) ────────────────── -->
   <section class="hero" style="padding-top:0;">
-    <h1 style="font-size:clamp(40px,7vw,80px);">See you Aug 15</h1>
+    <h1 style="font-size:clamp(40px,7vw,80px);">See you Aug 1</h1>
     <p class="tag">Three weeks. One quote-tweet. 365 days of paint on the line.</p>
     <div class="btnrow">
       <a class="btn primary" href="#enter">How to enter</a>
@@ -438,8 +438,8 @@
   track.innerHTML += track.innerHTML;
 
   // Countdown: to kickoff, then to the deadline, then done
-  const KICKOFF = Date.UTC(2026, 7, 15, 16, 0, 0);      // Aug 15 2026 16:00 UTC
-  const DEADLINE = Date.UTC(2026, 8, 6, 23, 59, 0);     // Sep 6 2026 23:59 UTC
+  const KICKOFF = Date.UTC(2026, 7, 1, 16, 0, 0);       // Aug 1 2026 16:00 UTC
+  const DEADLINE = Date.UTC(2026, 7, 8, 23, 59, 0);     // Aug 8 2026 23:59 UTC
   const label = document.getElementById("cdLabel");
   const cells = ["cdD", "cdH", "cdM", "cdS"].map((id) => document.getElementById(id));
   function tick() {
@@ -447,7 +447,7 @@
     let target;
     if (now < KICKOFF) { label.textContent = "Kickoff in"; target = KICKOFF; }
     else if (now < DEADLINE) { label.textContent = "Submissions close in"; target = DEADLINE; }
-    else { label.textContent = "Submissions closed — winners ~Sep 15"; cells.forEach(c => c.textContent = "0"); return; }
+    else { label.textContent = "Submissions closed — winners ~Aug 12"; cells.forEach(c => c.textContent = "0"); return; }
     let s = Math.max(0, Math.floor((target - now) / 1000));
     const d = Math.floor(s / 86400); s -= d * 86400;
     const h = Math.floor(s / 3600); s -= h * 3600;
