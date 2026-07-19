@@ -195,9 +195,11 @@
   .copybtn {
     position: absolute; top: 10px; right: 10px;
     font-family: "Roboto Mono", monospace; font-weight: 700; font-size: 11px; letter-spacing: 1px;
-    text-transform: uppercase; background: var(--yellow); color: #1E1E1E; border: 0;
+    text-transform: uppercase; background: var(--blue); color: #fff; border: 0;
     border-radius: 4px; padding: 7px 12px; cursor: pointer;
   }
+  .btn.blue { background: var(--blue); color: #fff; }
+  .btn.blue:hover { filter: brightness(1.15); color: #fff; }
   .copybtn:hover { filter: brightness(1.08); }
   .pathrow { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 700px) { .pathrow { grid-template-columns: 1fr; } }
@@ -373,7 +375,7 @@
         <h3 style="font-family:'MEK Sans',sans-serif;font-weight:400;font-size:20px;margin-bottom:8px;">Or remix the starter</h3>
         <p style="font-size:13px;color:var(--dim);">Today's live canvas in one file — zero dependencies, with AI context baked in. Run it, then tell your assistant what to change.</p>
         <div class="btnrow" style="margin-top:16px;justify-content:flex-start;">
-          <a class="btn primary" style="padding:11px 20px;font-size:12.5px;" href="https://replit.com/new/github/zherring/basepaint-starter">Remix on Replit</a>
+          <a class="btn blue" style="padding:11px 20px;font-size:12.5px;" href="https://replit.com/new/github/zherring/basepaint-starter">Remix on Replit</a>
           <a class="btn ghost" style="padding:11px 20px;font-size:12.5px;" href="https://github.com/zherring/basepaint-starter">GitHub template</a>
         </div>
       </div>
