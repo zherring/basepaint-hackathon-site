@@ -132,6 +132,13 @@
     font-family: "MEK Sans", sans-serif; font-weight: 400;
     font-size: clamp(34px, 5.4vw, 54px); line-height: 1.02; margin: 8px 0 26px;
   }
+  h2 .hlink {
+    margin-left: 14px; font-size: 0.5em; vertical-align: middle;
+    color: var(--blue-text); text-decoration: none;
+    opacity: 0.25; transition: opacity 0.15s;
+  }
+  h2:hover .hlink, h2 .hlink:focus { opacity: 1; }
+  section[id] { scroll-margin-top: 16px; }
   .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 26px 28px; }
 
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -500,6 +507,22 @@
       tab.classList.add("active");
       document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
     });
+  });
+
+  // Linkable section headers: # copies the deep link
+  document.querySelectorAll("section[id] h2").forEach((h2) => {
+    const id = h2.closest("section").id;
+    const a = document.createElement("a");
+    a.className = "hlink";
+    a.href = "#" + id;
+    a.textContent = "#";
+    a.title = "Copy link to this section";
+    a.addEventListener("click", () => {
+      try { navigator.clipboard.writeText(location.origin + location.pathname + "#" + id); } catch (e) {}
+      a.textContent = "✓";
+      setTimeout(() => { a.textContent = "#"; }, 1200);
+    });
+    h2.appendChild(a);
   });
 
   // Copy-the-starter-prompt button
