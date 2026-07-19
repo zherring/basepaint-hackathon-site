@@ -1,9 +1,0 @@
-{
-  "pid": 8915,
-  "port": 37281,
-  "token": "97787d88-f27e-4042-bc7c-c2eae9288579",
-  "startedAt": "2026-07-19T13:18:37.340Z",
-  "serverPath": "/Users/zherring/.claude/skills/gstack/browse/src/server.ts",
-  "mode": "launched",
-  "configHash": "303a7eeccc03078b"
-}
