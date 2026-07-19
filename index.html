@@ -201,8 +201,18 @@
   .btn.blue { background: var(--blue); color: #fff; }
   .btn.blue:hover { filter: brightness(1.15); color: #fff; }
   .copybtn:hover { filter: brightness(1.08); }
-  .pathrow { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 700px) { .pathrow { grid-template-columns: 1fr; } }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab {
+    font-family: "Roboto Mono", monospace; font-weight: 700; font-size: 12.5px; letter-spacing: 1px;
+    text-transform: uppercase; padding: 10px 18px; border-radius: 6px; cursor: pointer;
+    background: var(--panel); color: var(--dim); border: 1px solid var(--border);
+  }
+  .tab:hover { color: #fff; }
+  .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .tabpanel { display: none; }
+  .tabpanel.active { display: block; }
+  .tabpanel .you { font-size: 13.5px; margin-bottom: 4px; }
+  .tabpanel .you b { color: var(--blue-text); }
   .calrow { margin-top: 12px; font-size: 12.5px; color: var(--dim); }
   .calrow a { color: var(--blue-text); font-weight: 700; text-decoration: none; }
   .calrow a:hover { text-decoration: underline; }
@@ -362,33 +372,41 @@
 
   <!-- ── Build with this ──────────────────────────────────── -->
   <section id="build">
-    <div class="kicker">05 — No code required</div>
+    <div class="kicker">05 — Pick your path</div>
     <h2>Build with this</h2>
 
-    <div class="panel">
-      <p style="font-size:13.5px;"><b>The starter prompt.</b> Paste this into <b>Claude</b>, <b>ChatGPT</b> (say "make a website" and Codex Sites will build <i>and host</i> it for you), <b>Cursor</b>, or <b>Replit</b> — fill in the blank and go:</p>
-      <div class="promptbox" id="promptbox">Read https://basepaint.xyz/ai.txt — it has BasePaint's contracts, free public APIs, and design system. Build me <span class="slot">[YOUR IDEA — a gallery, a game, a leaderboard, a tool…]</span> on top of BasePaint. Use the keyless public data (theme API, image CDN, GraphQL indexer), make it look BasePaint-native, and keep it simple enough to ship this week.<button class="copybtn" id="copyPrompt">Copy</button></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="artist" role="tab">Artist</button>
+      <button class="tab" data-tab="hacker" role="tab">Hacker</button>
+      <button class="tab" data-tab="engineer" role="tab">Engineer</button>
     </div>
 
-    <div class="pathrow">
-      <div class="panel">
-        <h3 style="font-family:'MEK Sans',sans-serif;font-weight:400;font-size:20px;margin-bottom:8px;">Or remix the starter</h3>
-        <p style="font-size:13px;color:var(--dim);">Today's live canvas in one file — zero dependencies, with AI context baked in. Run it, then tell your assistant what to change.</p>
-        <div class="btnrow" style="margin-top:16px;justify-content:flex-start;">
-          <a class="btn blue" style="padding:11px 20px;font-size:12.5px;" href="https://replit.com/new/github/zherring/basepaint-starter">Remix on Replit</a>
-          <a class="btn ghost" style="padding:11px 20px;font-size:12.5px;" href="https://github.com/zherring/basepaint-starter">GitHub template</a>
-        </div>
-      </div>
-      <div class="panel">
-        <h3 style="font-family:'MEK Sans',sans-serif;font-weight:400;font-size:20px;margin-bottom:8px;">Or go straight at the data</h3>
-        <ul class="res" style="gap:8px;">
-          <li><a href="https://basepaint.xyz/ai.txt">ai.txt</a> — contracts, APIs, design system in one file</li>
-          <li><a href="https://graphql.basepaint.xyz/">graphql.basepaint.xyz</a> — every canvas, stroke, and artist. No keys.</li>
-          <li><a href="https://github.com/BasePaint/basepaint-mini">basepaint-mini</a> · <a href="https://github.com/BasePaint/basepaint-contracts">basepaint-contracts</a> — fork material</li>
-          <li><code>/api/theme/{day}</code> · <code>/api/art/image?day=N</code> · <code>basepaint.net/v3/NNNN.png</code></li>
-        </ul>
-      </div>
+    <div class="panel tabpanel active" id="tab-artist">
+      <p class="you"><b>You have ideas, not a dev environment.</b> You don't need one — describe what you want and the AI builds <i>and hosts</i> it.</p>
+      <div class="promptbox" id="promptbox">Read https://basepaint.xyz/ai.txt — it has BasePaint's contracts, free public APIs, and design system. Build me <span class="slot">[YOUR IDEA — a gallery, a game, a leaderboard, a tool…]</span> on top of BasePaint. Use the keyless public data (theme API, image CDN, GraphQL indexer), make it look BasePaint-native, and keep it simple enough to ship this week.<button class="copybtn" id="copyPrompt">Copy</button></div>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">Paste it into <b style="color:#fff">ChatGPT</b> (say "make a website" — Codex Sites builds and hosts it for you), <b style="color:#fff">Claude</b>, or <b style="color:#fff">Replit</b>. And remember: Art Projects entries don't have to be software at all.</p>
     </div>
+
+    <div class="panel tabpanel" id="tab-hacker">
+      <p class="you"><b>You want running code you can bend.</b> The starter is today's live canvas in one file — zero dependencies, AI context baked in (<code>AGENTS.md</code>).</p>
+      <div class="btnrow" style="margin-top:16px;justify-content:flex-start;">
+        <a class="btn blue" style="padding:11px 20px;font-size:12.5px;" href="https://replit.com/new/github/zherring/basepaint-starter">Remix on Replit</a>
+        <a class="btn ghost" style="padding:11px 20px;font-size:12.5px;" href="https://github.com/zherring/basepaint-starter">GitHub template</a>
+      </div>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">One click gets it running. Open it in Replit, Cursor, or Claude Code and tell the AI what to change — it already knows the APIs. Want more meat? <a href="https://github.com/BasePaint/basepaint-mini">basepaint-mini</a> is a full client in one HTML file.</p>
+    </div>
+
+    <div class="panel tabpanel" id="tab-engineer">
+      <p class="you"><b>You want the raw surfaces.</b> Everything is public, keyless, and open source.</p>
+      <ul class="res" style="gap:8px;margin-top:10px;">
+        <li><a href="https://basepaint.xyz/ai.txt">ai.txt</a> — contracts, APIs, and design system in one file</li>
+        <li><a href="https://graphql.basepaint.xyz/">graphql.basepaint.xyz</a> — every canvas, stroke, brush, and artist since day 1. No keys.</li>
+        <li><a href="https://github.com/BasePaint/basepaint-contracts">basepaint-contracts</a> — all contracts on Base; the <code>Painted</code> event is the pixel firehose</li>
+        <li><a href="https://github.com/BasePaint/basepaint-mini">basepaint-mini</a> · <a href="https://github.com/BasePaint/basepaint-ponder">basepaint-ponder</a> — fork the client or the indexer</li>
+        <li><code>/api/theme/{day}</code> · <code>/api/art/image?day=N</code> · <code>basepaint.net/v3/NNNN.png</code> — plain HTTP</li>
+      </ul>
+    </div>
+
     <p style="margin-top:14px;font-size:12.5px;color:var(--dim);">Proof it's possible: <a href="https://github.com/uwucreamy/Baseprite">Baseprite</a> · <a href="https://www.basepaintbot.com/">BasePaint Bot</a> · <a href="https://arena.basepaint.xyz/">Arena</a> · <a href="https://quiz.basepaint.xyz/">Quiz</a> — all community-built.</p>
   </section>
 
@@ -478,6 +496,16 @@
   track.innerHTML += track.innerHTML;
 
   // Countdown: to kickoff, then to the deadline, then done
+  // Persona tabs
+  document.querySelectorAll(".tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".tabpanel").forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+    });
+  });
+
   // Copy-the-starter-prompt button
   const PROMPT = "Read https://basepaint.xyz/ai.txt — it has BasePaint's contracts, free public APIs, and design system. Build me [YOUR IDEA — a gallery, a game, a leaderboard, a tool…] on top of BasePaint. Use the keyless public data (theme API, image CDN, GraphQL indexer), make it look BasePaint-native, and keep it simple enough to ship this week.";
   const copyBtn = document.getElementById("copyPrompt");
