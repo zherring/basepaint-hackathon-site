@@ -185,6 +185,26 @@
   .judge .name { font-family: "MEK Sans", sans-serif; font-size: 18px; }
   .judge .who { margin-top: 4px; font-size: 12px; color: var(--dim); }
 
+  /* ── Starter prompt + calendar ─────────────────────────── */
+  .promptbox {
+    margin-top: 14px; position: relative; background: #161616; border: 1px solid var(--border);
+    border-radius: 6px; padding: 18px 20px; font-family: "Roboto Mono", monospace;
+    font-size: 13px; line-height: 1.65; color: #d8d8d8;
+  }
+  .promptbox .slot { color: var(--blue-text); font-weight: 700; }
+  .copybtn {
+    position: absolute; top: 10px; right: 10px;
+    font-family: "Roboto Mono", monospace; font-weight: 700; font-size: 11px; letter-spacing: 1px;
+    text-transform: uppercase; background: var(--yellow); color: #1E1E1E; border: 0;
+    border-radius: 4px; padding: 7px 12px; cursor: pointer;
+  }
+  .copybtn:hover { filter: brightness(1.08); }
+  .pathrow { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .pathrow { grid-template-columns: 1fr; } }
+  .calrow { margin-top: 12px; font-size: 12.5px; color: var(--dim); }
+  .calrow a { color: var(--blue-text); font-weight: 700; text-decoration: none; }
+  .calrow a:hover { text-decoration: underline; }
+
   ul.res { list-style: none; display: grid; gap: 12px; }
   ul.res li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--dim); }
   ul.res li::before { content: "▪"; position: absolute; left: 0; color: var(--blue-text); }
@@ -242,6 +262,7 @@
     </div>
 
     <div class="deadline-line">Submissions close <b>Aug 8, 23:59 UTC</b> — BasePaint's 3rd birthday</div>
+    <div class="calrow">📅 Don't lose this: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=BasePaint%20Year%203%20Hackathon&amp;dates=20260801T160000Z%2F20260808T235900Z&amp;details=One%20week%20to%20build%20on%20BasePaint%2C%20ending%20on%20its%203rd%20birthday.%20Ship%20by%20Aug%208%2C%2023%3A59%20UTC.%20How%20to%20enter%3A%20https%3A%2F%2Fzachherring.com%2Fbasepaint-hackathon-site%2F">Google Calendar</a> · <a href="basepaint-hackathon.ics" download>.ics file</a></div>
 
     <div class="btnrow">
       <a class="btn primary" href="#enter">How to enter</a>
@@ -339,19 +360,34 @@
 
   <!-- ── Build with this ──────────────────────────────────── -->
   <section id="build">
-    <div class="kicker">05 — Zero to painting in one prompt</div>
+    <div class="kicker">05 — No code required</div>
     <h2>Build with this</h2>
+
     <div class="panel">
-      <ul class="res">
-        <li><a href="https://github.com/zherring/basepaint-starter">basepaint-starter</a> — today's live canvas in one file, zero dependencies, AI-ready. <a href="https://replit.com/new/github/zherring/basepaint-starter"><b>Remix on Replit</b></a> or use the GitHub template — <b>then tell your AI what to build.</b></li>
-        <li><a href="https://basepaint.xyz/ai.txt">basepaint.xyz/ai.txt</a> — contracts, APIs, and design system in one file. <b>Paste it into your AI agent and start building.</b></li>
-        <li><a href="https://graphql.basepaint.xyz/">graphql.basepaint.xyz</a> — every canvas, stroke, brush, and artist. No auth, no keys.</li>
-        <li><a href="https://github.com/BasePaint/basepaint-mini">basepaint-mini</a> — a full BasePaint client in one HTML file. Fork it.</li>
-        <li><a href="https://github.com/BasePaint/basepaint-contracts">basepaint-contracts</a> — all contracts, open source, on Base.</li>
-        <li><code>basepaint.xyz/api/theme/{day}</code> · <code>/api/art/image?day=N</code> · <code>basepaint.net/v3/NNNN.png</code> — themes, palettes, and artwork over plain HTTP.</li>
-        <li>Proof it's possible: <a href="https://github.com/uwucreamy/Baseprite">Baseprite</a> · <a href="https://www.basepaintbot.com/">BasePaint Bot</a> · <a href="https://arena.basepaint.xyz/">Arena</a> · <a href="https://quiz.basepaint.xyz/">Quiz</a></li>
-      </ul>
+      <p style="font-size:13.5px;"><b>The starter prompt.</b> Paste this into <b>Claude</b>, <b>ChatGPT</b> (say "make a website" and Codex Sites will build <i>and host</i> it for you), <b>Cursor</b>, or <b>Replit</b> — fill in the blank and go:</p>
+      <div class="promptbox" id="promptbox">Read https://basepaint.xyz/ai.txt — it has BasePaint's contracts, free public APIs, and design system. Build me <span class="slot">[YOUR IDEA — a gallery, a game, a leaderboard, a tool…]</span> on top of BasePaint. Use the keyless public data (theme API, image CDN, GraphQL indexer), make it look BasePaint-native, and keep it simple enough to ship this week.<button class="copybtn" id="copyPrompt">Copy</button></div>
     </div>
+
+    <div class="pathrow">
+      <div class="panel">
+        <h3 style="font-family:'MEK Sans',sans-serif;font-weight:400;font-size:20px;margin-bottom:8px;">Or remix the starter</h3>
+        <p style="font-size:13px;color:var(--dim);">Today's live canvas in one file — zero dependencies, with AI context baked in. Run it, then tell your assistant what to change.</p>
+        <div class="btnrow" style="margin-top:16px;justify-content:flex-start;">
+          <a class="btn primary" style="padding:11px 20px;font-size:12.5px;" href="https://replit.com/new/github/zherring/basepaint-starter">Remix on Replit</a>
+          <a class="btn ghost" style="padding:11px 20px;font-size:12.5px;" href="https://github.com/zherring/basepaint-starter">GitHub template</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="font-family:'MEK Sans',sans-serif;font-weight:400;font-size:20px;margin-bottom:8px;">Or go straight at the data</h3>
+        <ul class="res" style="gap:8px;">
+          <li><a href="https://basepaint.xyz/ai.txt">ai.txt</a> — contracts, APIs, design system in one file</li>
+          <li><a href="https://graphql.basepaint.xyz/">graphql.basepaint.xyz</a> — every canvas, stroke, and artist. No keys.</li>
+          <li><a href="https://github.com/BasePaint/basepaint-mini">basepaint-mini</a> · <a href="https://github.com/BasePaint/basepaint-contracts">basepaint-contracts</a> — fork material</li>
+          <li><code>/api/theme/{day}</code> · <code>/api/art/image?day=N</code> · <code>basepaint.net/v3/NNNN.png</code></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-size:12.5px;color:var(--dim);">Proof it's possible: <a href="https://github.com/uwucreamy/Baseprite">Baseprite</a> · <a href="https://www.basepaintbot.com/">BasePaint Bot</a> · <a href="https://arena.basepaint.xyz/">Arena</a> · <a href="https://quiz.basepaint.xyz/">Quiz</a> — all community-built.</p>
   </section>
 
   <!-- ── Schedule ─────────────────────────────────────────── -->
@@ -365,6 +401,7 @@
         <tr><td>Aug 9–11</td><td>Judging</td></tr>
         <tr><td>~Aug 12</td><td><b>Winners announced</b></td></tr>
       </table>
+      <div class="calrow" style="margin-top:14px;">📅 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=BasePaint%20Year%203%20Hackathon&amp;dates=20260801T160000Z%2F20260808T235900Z&amp;details=One%20week%20to%20build%20on%20BasePaint%2C%20ending%20on%20its%203rd%20birthday.%20Ship%20by%20Aug%208%2C%2023%3A59%20UTC.%20How%20to%20enter%3A%20https%3A%2F%2Fzachherring.com%2Fbasepaint-hackathon-site%2F">Add to Google Calendar</a> · <a href="basepaint-hackathon.ics" download>Download .ics</a></div>
     </div>
   </section>
 
@@ -375,7 +412,7 @@
     <div class="panel">
       <details>
         <summary>Can I build it with AI?</summary>
-        <p>Please do. That's half the point. Feed <a href="https://basepaint.xyz/ai.txt">ai.txt</a> to your agent of choice and it knows the contracts, the APIs, and even how to make your project look BasePaint-native.</p>
+        <p>Please do. That's half the point. Feed <a href="https://basepaint.xyz/ai.txt">ai.txt</a> to your agent of choice and it knows the contracts, the APIs, and even how to make your project look BasePaint-native. ChatGPT's Codex Sites and Replit will even host the result for you — no deploy step at all.</p>
       </details>
       <details>
         <summary>Do I need to know how to code?</summary>
@@ -403,7 +440,7 @@
   <!-- ── Bottom CTA (repeat for scrollers) ────────────────── -->
   <section class="hero" style="padding-top:0;">
     <h1 style="font-size:clamp(40px,7vw,80px);">See you Aug 1</h1>
-    <p class="tag">Three weeks. One quote-tweet. 365 days of paint on the line.</p>
+    <p class="tag">One week. One quote-tweet. 365 days of paint on the line.</p>
     <div class="btnrow">
       <a class="btn primary" href="#enter">How to enter</a>
     </div>
@@ -439,6 +476,16 @@
   track.innerHTML += track.innerHTML;
 
   // Countdown: to kickoff, then to the deadline, then done
+  // Copy-the-starter-prompt button
+  const PROMPT = "Read https://basepaint.xyz/ai.txt — it has BasePaint's contracts, free public APIs, and design system. Build me [YOUR IDEA — a gallery, a game, a leaderboard, a tool…] on top of BasePaint. Use the keyless public data (theme API, image CDN, GraphQL indexer), make it look BasePaint-native, and keep it simple enough to ship this week.";
+  const copyBtn = document.getElementById("copyPrompt");
+  copyBtn.addEventListener("click", () => {
+    navigator.clipboard.writeText(PROMPT).then(() => {
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1500);
+    });
+  });
+
   const KICKOFF = Date.UTC(2026, 7, 1, 16, 0, 0);       // Aug 1 2026 16:00 UTC
   const DEADLINE = Date.UTC(2026, 7, 8, 23, 59, 0);     // Aug 8 2026 23:59 UTC
   const label = document.getElementById("cdLabel");

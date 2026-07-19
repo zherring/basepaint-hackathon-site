@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BasePaint//Year 3 Hackathon//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:year3-hackathon@basepaint.xyz
+DTSTAMP:20260719T000000Z
+DTSTART:20260801T160000Z
+DTEND:20260808T235900Z
+SUMMARY:BasePaint Year 3 Hackathon
+DESCRIPTION:One week to build on BasePaint\, ending on its 3rd birthday. S
+ hip anything — tools for artists\, tools for collectors\, or art itself.
+ Submissions close Aug 8\, 23:59 UTC. How to enter: https://zachherring.co
+ m/basepaint-hackathon-site/
+URL:https://zachherring.com/basepaint-hackathon-site/
+BEGIN:VALARM
+TRIGGER:-PT24H
+ACTION:DISPLAY
+DESCRIPTION:BasePaint Year 3 Hackathon kicks off tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR
