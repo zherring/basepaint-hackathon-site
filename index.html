@@ -376,28 +376,24 @@
     <h2>Build with this</h2>
 
     <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="artist" role="tab">Artist</button>
-      <button class="tab" data-tab="hacker" role="tab">Hacker</button>
-      <button class="tab" data-tab="engineer" role="tab">Engineer</button>
+      <button class="tab active" data-tab="quick" role="tab">Quick start</button>
+      <button class="tab" data-tab="sink" role="tab">The kitchen sink</button>
     </div>
 
-    <div class="panel tabpanel active" id="tab-artist">
-      <p class="you"><b>You have ideas, not a dev environment.</b> You don't need one — describe what you want and the AI builds <i>and hosts</i> it.</p>
+    <div class="panel tabpanel active" id="tab-quick">
+      <p class="you"><b>Describe it, and the AI builds it — hosting included.</b> No dev environment needed.</p>
       <div class="promptbox" id="promptbox">Read https://basepaint.xyz/ai.txt — it has BasePaint's contracts, free public APIs, and design system. Build me <span class="slot">[YOUR IDEA — a gallery, a game, a leaderboard, a tool…]</span> on top of BasePaint. Use the keyless public data (theme API, image CDN, GraphQL indexer), make it look BasePaint-native, and keep it simple enough to ship this week.<button class="copybtn" id="copyPrompt">Copy</button></div>
-      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">Paste it into <b style="color:#fff">ChatGPT</b> (say "make a website" — Codex Sites builds and hosts it for you), <b style="color:#fff">Claude</b>, or <b style="color:#fff">Replit</b>. And remember: Art Projects entries don't have to be software at all.</p>
-    </div>
-
-    <div class="panel tabpanel" id="tab-hacker">
-      <p class="you"><b>You want running code you can bend.</b> The starter is today's live canvas in one file — zero dependencies, AI context baked in (<code>AGENTS.md</code>).</p>
-      <div class="btnrow" style="margin-top:16px;justify-content:flex-start;">
+      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">Paste it into <b style="color:#fff">ChatGPT</b> (say "make a website" — Codex Sites builds and hosts it for you), <b style="color:#fff">Claude</b>, or <b style="color:#fff">Replit</b>.</p>
+      <p style="margin-top:16px;font-size:13.5px;">Rather start from running code? The starter is today's live canvas in one file — zero dependencies, AI context baked in:</p>
+      <div class="btnrow" style="margin-top:12px;justify-content:flex-start;">
         <a class="btn blue" style="padding:11px 20px;font-size:12.5px;" href="https://replit.com/new/github/zherring/basepaint-starter">Remix on Replit</a>
         <a class="btn ghost" style="padding:11px 20px;font-size:12.5px;" href="https://github.com/zherring/basepaint-starter">GitHub template</a>
       </div>
-      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">One click gets it running. Open it in Replit, Cursor, or Claude Code and tell the AI what to change — it already knows the APIs. Want more meat? <a href="https://github.com/BasePaint/basepaint-mini">basepaint-mini</a> is a full client in one HTML file.</p>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">And remember: Art Projects entries don't have to be software at all.</p>
     </div>
 
-    <div class="panel tabpanel" id="tab-engineer">
-      <p class="you"><b>You want the raw surfaces.</b> Everything is public, keyless, and open source.</p>
+    <div class="panel tabpanel" id="tab-sink">
+      <p class="you"><b>The raw surfaces.</b> Everything is public, keyless, and open source.</p>
       <ul class="res" style="gap:8px;margin-top:10px;">
         <li><a href="https://basepaint.xyz/ai.txt">ai.txt</a> — contracts, APIs, and design system in one file</li>
         <li><a href="https://graphql.basepaint.xyz/">graphql.basepaint.xyz</a> — every canvas, stroke, brush, and artist since day 1. No keys.</li>
