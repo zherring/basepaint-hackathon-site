@@ -479,11 +479,19 @@
   // Copy-the-starter-prompt button
   const PROMPT = "Read https://basepaint.xyz/ai.txt — it has BasePaint's contracts, free public APIs, and design system. Build me [YOUR IDEA — a gallery, a game, a leaderboard, a tool…] on top of BasePaint. Use the keyless public data (theme API, image CDN, GraphQL indexer), make it look BasePaint-native, and keep it simple enough to ship this week.";
   const copyBtn = document.getElementById("copyPrompt");
-  copyBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText(PROMPT).then(() => {
-      copyBtn.textContent = "Copied!";
-      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1500);
-    });
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(PROMPT);
+    } catch (e) {
+      const t = document.createElement("textarea");
+      t.value = PROMPT;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      t.remove();
+    }
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => { copyBtn.textContent = "Copy"; }, 1500);
   });
 
   const KICKOFF = Date.UTC(2026, 7, 1, 16, 0, 0);       // Aug 1 2026 16:00 UTC
