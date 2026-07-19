@@ -381,29 +381,29 @@
     </div>
 
     <div class="panel tabpanel active" id="tab-quick">
-      <p class="you"><b>Describe it, and the AI builds it — hosting included.</b> No dev environment needed.</p>
-      <div class="promptbox" id="promptbox">Read https://basepaint.xyz/ai.txt — it has BasePaint's contracts, free public APIs, and design system. Build me <span class="slot">[YOUR IDEA — a gallery, a game, a leaderboard, a tool…]</span> on top of BasePaint. Use the keyless public data (theme API, image CDN, GraphQL indexer), make it look BasePaint-native, and keep it simple enough to ship this week.<button class="copybtn" id="copyPrompt">Copy</button></div>
-      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">Paste it into <b style="color:#fff">ChatGPT</b> (say "make a website" — Codex Sites builds and hosts it for you), <b style="color:#fff">Claude</b>, or <b style="color:#fff">Replit</b>.</p>
-      <p style="margin-top:16px;font-size:13.5px;">Rather start from running code? The starter is today's live canvas in one file — zero dependencies, AI context baked in:</p>
+      <p class="you"><b>Describe it. The AI builds and hosts it.</b></p>
+      <div class="promptbox" id="promptbox">Read https://basepaint.xyz/ai.txt — BasePaint's contracts, free APIs, and design system. Build me <span class="slot">[YOUR IDEA — a gallery, a game, a tool…]</span> on BasePaint using its keyless public data. Make it look BasePaint-native and simple enough to ship this week.<button class="copybtn" id="copyPrompt">Copy</button></div>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">Paste into <b style="color:#fff">ChatGPT</b> (Codex Sites hosts it), <b style="color:#fff">Claude</b>, or <b style="color:#fff">Replit</b>.</p>
+      <p style="margin-top:16px;font-size:13.5px;">Or start from running code — today's live canvas in one file:</p>
       <div class="btnrow" style="margin-top:12px;justify-content:flex-start;">
         <a class="btn blue" style="padding:11px 20px;font-size:12.5px;" href="https://replit.com/new/github/zherring/basepaint-starter">Remix on Replit</a>
         <a class="btn ghost" style="padding:11px 20px;font-size:12.5px;" href="https://github.com/zherring/basepaint-starter">GitHub template</a>
       </div>
-      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">And remember: Art Projects entries don't have to be software at all.</p>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--dim);">Art Projects entries don't have to be software at all.</p>
     </div>
 
     <div class="panel tabpanel" id="tab-sink">
-      <p class="you"><b>The raw surfaces.</b> Everything is public, keyless, and open source.</p>
+      <p class="you"><b>The raw surfaces</b> — public, keyless, open source.</p>
       <ul class="res" style="gap:8px;margin-top:10px;">
-        <li><a href="https://basepaint.xyz/ai.txt">ai.txt</a> — contracts, APIs, and design system in one file</li>
-        <li><a href="https://graphql.basepaint.xyz/">graphql.basepaint.xyz</a> — every canvas, stroke, brush, and artist since day 1. No keys.</li>
-        <li><a href="https://github.com/BasePaint/basepaint-contracts">basepaint-contracts</a> — all contracts on Base; the <code>Painted</code> event is the pixel firehose</li>
-        <li><a href="https://github.com/BasePaint/basepaint-mini">basepaint-mini</a> · <a href="https://github.com/BasePaint/basepaint-ponder">basepaint-ponder</a> — fork the client or the indexer</li>
-        <li><code>/api/theme/{day}</code> · <code>/api/art/image?day=N</code> · <code>basepaint.net/v3/NNNN.png</code> — plain HTTP</li>
+        <li><a href="https://basepaint.xyz/ai.txt">ai.txt</a> — contracts, APIs, design system</li>
+        <li><a href="https://graphql.basepaint.xyz/">graphql.basepaint.xyz</a> — every canvas, stroke, and artist</li>
+        <li><a href="https://github.com/BasePaint/basepaint-contracts">basepaint-contracts</a> — onchain; <code>Painted</code> is the pixel firehose</li>
+        <li><a href="https://github.com/BasePaint/basepaint-mini">basepaint-mini</a> · <a href="https://github.com/BasePaint/basepaint-ponder">basepaint-ponder</a> — fork the client or indexer</li>
+        <li><code>/api/theme/{day}</code> · <code>/api/art/image?day=N</code> · <code>basepaint.net/v3/NNNN.png</code></li>
       </ul>
     </div>
 
-    <p style="margin-top:14px;font-size:12.5px;color:var(--dim);">Proof it's possible: <a href="https://github.com/uwucreamy/Baseprite">Baseprite</a> · <a href="https://www.basepaintbot.com/">BasePaint Bot</a> · <a href="https://arena.basepaint.xyz/">Arena</a> · <a href="https://quiz.basepaint.xyz/">Quiz</a> — all community-built.</p>
+    <p style="margin-top:14px;font-size:12.5px;color:var(--dim);">Community-built proof: <a href="https://github.com/uwucreamy/Baseprite">Baseprite</a> · <a href="https://www.basepaintbot.com/">BasePaint Bot</a> · <a href="https://arena.basepaint.xyz/">Arena</a> · <a href="https://quiz.basepaint.xyz/">Quiz</a></p>
   </section>
 
   <!-- ── Schedule ─────────────────────────────────────────── -->
@@ -503,7 +503,7 @@
   });
 
   // Copy-the-starter-prompt button
-  const PROMPT = "Read https://basepaint.xyz/ai.txt — it has BasePaint's contracts, free public APIs, and design system. Build me [YOUR IDEA — a gallery, a game, a leaderboard, a tool…] on top of BasePaint. Use the keyless public data (theme API, image CDN, GraphQL indexer), make it look BasePaint-native, and keep it simple enough to ship this week.";
+  const PROMPT = "Read https://basepaint.xyz/ai.txt — BasePaint's contracts, free APIs, and design system. Build me [YOUR IDEA — a gallery, a game, a tool…] on BasePaint using its keyless public data. Make it look BasePaint-native and simple enough to ship this week.";
   const copyBtn = document.getElementById("copyPrompt");
   copyBtn.addEventListener("click", async () => {
     try {
