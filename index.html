@@ -116,11 +116,11 @@
   /* ── Banner: canvas-grid cover image ───────────────────── */
   .banner { position: relative; overflow: hidden; height: clamp(150px, 24vw, 260px); background: #000; }
   .banner-grid {
-    position: absolute; left: 0; right: 0; top: -70px;
+    position: absolute; left: 0; right: 0; top: -80px;
     display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px;
     will-change: transform;
   }
-  @media (max-width: 700px) { .banner-grid { grid-template-columns: repeat(6, 1fr); } .banner-grid img:nth-child(n+13) { display: none; } }
+  @media (max-width: 700px) { .banner-grid { grid-template-columns: repeat(6, 1fr); } }
   .banner-grid img { width: 100%; aspect-ratio: 1; display: block; image-rendering: pixelated; background: #000; }
   .banner-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,30,30,0.3) 0%, rgba(30,30,30,0) 35%, rgba(30,30,30,0.9) 85%, var(--bg) 100%); }
   .banner-cap { position: absolute; right: 14px; bottom: 8px; font-size: 11px; color: rgba(255,255,255,0.8); text-shadow: 0 1px 3px #000; }
@@ -477,22 +477,29 @@
   document.getElementById("tickDay").innerHTML =
     "CANVAS #" + day.toLocaleString("en-US") + " PAINTING LIVE <span class=\"up\">●</span>";
 
-  // Banner: the 24 most recent finished canvases, straight off the CDN
+  // Banner: recent finished canvases off the CDN. The grid is sized to overfill
+  // the container (top offset 80 + parallax travel 40), cycling the same 24
+  // cached images, so the fade never exposes a bare edge.
   const banner = document.getElementById("banner");
-  for (let i = 0; i < 24; i++) {
-    const d = day - 1 - i;
-    const img = document.createElement("img");
-    img.src = "https://basepaint.net/v3/" + String(d).padStart(4, "0") + ".png";
-    img.alt = "";
-    if (i >= 12) img.loading = "lazy";
-    banner.appendChild(img);
+  {
+    const box = banner.parentElement;
+    const cols = innerWidth <= 700 ? 6 : 12;
+    const tile = box.clientWidth / cols;
+    const rows = Math.ceil((box.clientHeight + 80 + 40) / tile) + 1;
+    for (let i = 0; i < cols * rows; i++) {
+      const d = day - 1 - (i % 24);
+      const img = document.createElement("img");
+      img.src = "https://basepaint.net/v3/" + String(d).padStart(4, "0") + ".png";
+      img.alt = "";
+      banner.appendChild(img);
+    }
   }
 
   // Parallax: the banner drifts slower than the page scroll
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     addEventListener("scroll", () => {
       requestAnimationFrame(() => {
-        banner.style.transform = "translateY(" + Math.min(scrollY * 0.25, 70) + "px)";
+        banner.style.transform = "translateY(" + Math.min(scrollY * 0.25, 40) + "px)";
       });
     }, { passive: true });
   }
