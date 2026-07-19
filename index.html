@@ -45,20 +45,6 @@
   a:hover { color: #fff; }
   code { background: #000; border: 1px solid var(--border); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
 
-  /* ── Ticker: stock-quote band ──────────────────────────── */
-  .ticker {
-    background: var(--blue); color: #fff; overflow: hidden; white-space: nowrap;
-    font-family: "Roboto Mono", monospace; font-weight: 700;
-    text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;
-    padding: 5px 0; user-select: none;
-    border-bottom: 1px solid rgba(255,255,255,0.25);
-  }
-  .ticker .track { display: inline-block; animation: tick 26s linear infinite; }
-  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .ticker span { margin: 0 14px; }
-  .ticker .up { color: #8ef0a0; }
-  .ticker .sym { color: rgba(255,255,255,0.55); margin: 0 2px; }
-
   /* ── Checkerboard divider (pixel DNA) ──────────────────── */
   .checker {
     height: 10px;
@@ -244,18 +230,6 @@
 </head>
 <body>
 
-<div class="ticker" aria-hidden="true">
-  <div class="track" id="tickerTrack">
-    <span>HACK.BASEPAINT.XYZ <span class="up">▲</span></span><span class="sym">◆</span>
-    <span>KICKOFF AUG 1</span><span class="sym">◆</span>
-    <span>DEADLINE AUG 8 23:59 UTC</span><span class="sym">◆</span>
-    <span>GRAND PRIZE <span class="up">▲ 365D</span> OF PAINT</span><span class="sym">◆</span>
-    <span id="tickDay">CANVAS #···· PAINTING LIVE <span class="up">●</span></span><span class="sym">◆</span>
-    <span>OPEN SOURCE REQ</span><span class="sym">◆</span>
-    <span>APPS · CLIENTS · FORKS · GAMES</span><span class="sym">◆</span>
-    <span>AI-BUILT WELCOME <span class="up">▲</span></span><span class="sym">◆</span>
-  </div>
-</div>
 <div class="checker"></div>
 
 <main>
@@ -475,8 +449,6 @@
   const START = 1691599315;
   const day = Math.floor((Date.now() / 1000 - START) / 86400) + 1;
   document.getElementById("stripCount").textContent = (day - 1).toLocaleString("en-US");
-  document.getElementById("tickDay").innerHTML =
-    "CANVAS #" + day.toLocaleString("en-US") + " PAINTING LIVE <span class=\"up\">●</span>";
 
   // Canvas strip: the 8 most recent finished days, straight off the CDN
   const strip = document.getElementById("strip");
@@ -488,10 +460,6 @@
     img.loading = "lazy";
     strip.appendChild(img);
   }
-
-  // Duplicate ticker content so the loop is seamless
-  const track = document.getElementById("tickerTrack");
-  track.innerHTML += track.innerHTML;
 
   // Countdown: to kickoff, then to the deadline, then done
   // Persona tabs
